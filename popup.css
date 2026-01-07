@@ -1,0 +1,188 @@
+
+
+:root {
+    --primary-bg: #0F0F1A;
+    --secondary-bg: #1A1A2E;
+    --accent-color: #4A90E2;
+    --text-primary: #E0E0E0;
+    --text-secondary: #A0A0B0;
+    --border-color: #2A2A4A;
+    --success-color: #50E3C2;
+    --danger-color: #E94560;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    margin: 0;
+    width: 380px;
+    height: 500px;
+    overflow: hidden;
+}
+
+.view-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.view-container.hidden {
+    display: none;
+}
+
+.header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    flex-shrink: 0;
+}
+
+.header h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--accent-color); }
+.header p { margin: 5px 0 0; font-size: 14px; color: var(--text-secondary); }
+
+.settings-icon, .back-icon {
+    position: absolute;
+    top: 10px;
+    padding: 5px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.settings-icon { right: 0; }
+.back-icon { left: 0; }
+.settings-icon:hover { color: var(--text-primary); transform: rotate(45deg); }
+.back-icon:hover { color: var(--text-primary); transform: translateX(-3px); }
+
+.view-selector, .time-frame-selector { flex-shrink: 0; }
+
+.view-selector {
+    display: flex; background-color: var(--secondary-bg); border-radius: 12px; padding: 5px; margin-bottom: 15px;
+}
+.view-btn {
+    flex: 1; padding: 10px; border: none; background-color: transparent; color: var(--text-secondary);
+    font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;
+}
+.view-btn.active { background-color: var(--accent-color); color: white; }
+
+.time-frame-selector {
+    display: flex; justify-content: space-between; margin-bottom: 15px; padding: 4px;
+    background-color: var(--secondary-bg); border-radius: 10px;
+}
+.time-frame-btn {
+    flex: 1; padding: 6px 4px; font-size: 12px; font-weight: 500; border: none;
+    border-radius: 7px; color: var(--text-secondary); background-color: transparent; cursor: pointer; transition: all 0.2s ease-in-out;
+}
+.time-frame-btn.active { background-color: var(--accent-color); color: white; font-weight: 600; }
+
+.total-time-display {
+    text-align: center; padding: 10px; margin-bottom: 15px; background-color: var(--secondary-bg);
+    border-radius: 8px; border: 1px solid var(--border-color); flex-shrink: 0;
+}
+.total-time-display .total-label { font-size: 14px; color: var(--text-secondary); margin-right: 8px; }
+.total-time-display .total-value { font-size: 18px; font-weight: 700; color: var(--success-color); }
+
+main#content { flex-grow: 1; overflow: hidden; position: relative; }
+
+.view { display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow-y: auto; padding-right: 5px; }
+.view.active { display: flex; flex-direction: column; }
+.view::-webkit-scrollbar { width: 6px; }
+.view::-webkit-scrollbar-track { background: var(--secondary-bg); }
+.view::-webkit-scrollbar-thumb { background-color: var(--accent-color); border-radius: 10px; }
+
+#tabList { list-style: none; padding: 0; margin: 0; }
+.list-item {
+    display: flex; justify-content: space-between; align-items: center; padding: 12px; margin-bottom: 8px;
+    background-color: var(--secondary-bg); border-radius: 8px; border-left: 4px solid transparent; transition: all 0.3s ease;
+}
+.list-item:hover { transform: translateX(5px); border-left-color: var(--accent-color); }
+.hostname { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.time { font-weight: 600; color: var(--success-color); background-color: rgba(80, 227, 194, 0.1); padding: 4px 8px; border-radius: 6px; }
+.list-item--ticking { border-left-color: var(--success-color); box-shadow: 0 0 8px rgba(80, 227, 194, 0.4); }
+
+#chartsContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    width: 100%;
+    height: 320px;
+    justify-content: center;
+    align-items: stretch;
+}
+@media (max-width: 600px) {
+    #chartsContainer {
+        flex-direction: column;
+        height: 600px;
+    }
+}
+.chart-wrapper {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--secondary-bg);
+    border-radius: 12px;
+    padding: 10px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    max-width: 50%;
+    box-sizing: border-box;
+}
+@media (max-width: 600px) {
+    .chart-wrapper {
+        max-width: 100%;
+        height: 50%;
+    }
+}
+.chart-wrapper h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+.chart-container {
+    position: relative;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+#noChartData { display: none; text-align: center; padding: 40px 20px; color: var(--text-secondary); }
+
+footer { margin-top: 20px; text-align: center; flex-shrink: 0; }
+.tagline { font-size: 12px; font-weight: 500; color: var(--text-secondary); opacity: 0.7; margin: 0; }
+
+/* --- Styles for Integrated Settings View --- */
+.settings-content { overflow-y: auto; padding-right: 5px; }
+.setting-section { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+.setting-section:last-child { border-bottom: none; margin-bottom: 0; }
+.setting-section h2 { font-size: 20px; color: var(--accent-color); margin-top: 0; margin-bottom: 15px; }
+.description, .setting-label small { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin: 0 0 15px 0; }
+.setting-item { display: flex; justify-content: space-between; align-items: center; }
+.setting-label { display: flex; flex-direction: column; }
+.setting-label span { font-weight: 500; color: var(--text-primary); }
+.setting-label small { margin-top: 4px; }
+textarea#ignoreList {
+    width: 100%; box-sizing: border-box; background-color: var(--primary-bg); border: 1px solid var(--border-color);
+    color: var(--text-primary); border-radius: 8px; padding: 12px; font-family: inherit; font-size: 14px; resize: vertical; margin-bottom: 15px;
+}
+.save-btn, .danger-btn { padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+.save-btn { background-color: var(--accent-color); color: white; }
+.save-btn:hover { opacity: 0.9; }
+.status-message { margin-top: 15px; color: var(--success-color); font-weight: 500; opacity: 0; transition: opacity 0.3s ease; }
+.danger-zone { border-color: var(--danger-color); }
+.danger-zone h2 { color: var(--danger-color); }
+.danger-btn { background-color: var(--danger-color); color: white; }

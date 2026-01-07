@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumTabs Settings</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="settings-container">
+        <header class="header">
+            <h1>QuantumTabs Settings</h1>
+            <p>Customize your time tracking experience.</p>
+        </header>
+
+        <section class="setting-section">
+            <h2>Preferences</h2>
+            <div class="setting-item">
+                <label for="showSimpleNames" class="setting-label">
+                    <span>Show Simple Site Names</span>
+                    <small>Display 'Google' instead of 'www.google.com'.</small>
+                </label>
+                <input type="checkbox" id="showSimpleNames" class="toggle-switch">
+            </div>
+        </section>
+
+        <section class="setting-section">
+            <h2>Ignore List</h2>
+            <p class="description">
+                Websites listed here will not be tracked. Enter one website domain per line (e.g., localhost, my-internal-tool.com).
+            </p>
+            <textarea id="ignoreList" rows="8" placeholder="localhost&#10;127.0.0.1&#10;..."></textarea>
+            <button id="saveSettingsBtn" class="save-btn">Save Settings</button>
+            <div id="statusMessage" class="status-message"></div>
+        </section>
+
+        <section class="setting-section danger-zone">
+            <h2>Danger Zone</h2>
+            <div class="setting-item">
+                <label class="setting-label">
+                    <span>Clear All Tracking Data</span>
+                    <small>This will permanently delete your entire Browse time history. This action cannot be undone.</small>
+                </label>
+                <button id="clearDataBtn" class="danger-btn">Clear All Data</button>
+            </div>
+        </section>
+
+    </div>
+    <script src="settings.js"></script>
+</body>
+</html>

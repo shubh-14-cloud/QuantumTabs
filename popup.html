@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumTabs</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div id="mainView" class="view-container">
+        <header class="header">
+            <h1>QuantumTabs</h1>
+            <p>Your Data. Your Insights</p>
+            <div id="settingsBtn" class="settings-icon" title="Settings">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+        </header>
+        <div id="timeFrameSelector" class="time-frame-selector">
+            <button class="time-frame-btn active" data-days="1">Today</button>
+            <button class="time-frame-btn" data-days="7">Last 7 Days</button>
+            <button class="time-frame-btn" data-days="30">Last 30 Days</button>
+            <button class="time-frame-btn" data-days="0">All Time</button>
+        </div>
+        <div id="totalTimeDisplay" class="total-time-display"></div>
+        <div class="view-selector">
+            <button id="listViewBtn" class="view-btn active">List</button>
+            <button id="chartViewBtn" class="view-btn">Charts</button>
+            <button id="weeklyViewBtn" class="view-btn">Weekly</button>
+        </div>
+        <main id="content">
+            <div id="listView" class="view active">
+                <ul id="tabList"></ul>
+            </div>
+            <div id="chartView" class="view">
+                <div id="chartsContainer">
+                    <div class="chart-wrapper"><h3>Time Distribution</h3><div class="chart-container"><canvas id="pieChart"></canvas></div></div>
+                    <div class="chart-wrapper"><h3>Top Sites Comparison</h3><div class="chart-container"><canvas id="barChart"></canvas></div></div>
+                </div>
+                <div id="noChartData"><p>No data available for this period.</p></div>
+            </div>
+            <div id="weeklyView" class="view">
+                <div id="weeklyChartContainer" class="chart-wrapper">
+                    <h3>Weekly Time Comparison</h3>
+                    <div class="chart-container">
+                        <canvas id="weeklyBarChart"></canvas>
+                    </div>
+                </div>
+                <div id="noWeeklyData" style="display: none;"><p>No data available for this week.</p></div>
+            </div>
+        </main>
+        <footer>
+            <p class="tagline">An Extensify Product</p>
+        </footer>
+    </div>
+
+    <div id="settingsView" class="view-container hidden">
+        <header class="header">
+            <div id="backBtn" class="back-icon" title="Back to main view">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </div>
+            <h1>Settings</h1>
+        </header>
+        <div class="settings-content">
+            <section class="setting-section">
+                <h2>Ignore List</h2>
+                <p class="description">Websites listed here will not be tracked. Enter one domain per line.</p>
+                <textarea id="ignoreList" rows="8" placeholder="localhost&#10;127.0.0.1&#10;..."></textarea>
+                <button id="saveSettingsBtn" class="save-btn">Save Settings</button>
+                <div id="statusMessage" class="status-message"></div>
+            </section>
+            <section class="setting-section danger-zone">
+                <h2>Danger Zone</h2>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Clear All Tracking Data</span>
+                        <small>This will permanently delete your entire history.</small>
+                    </label>
+                    <button id="clearDataBtn" class="danger-btn">Clear All Data</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="chart.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
